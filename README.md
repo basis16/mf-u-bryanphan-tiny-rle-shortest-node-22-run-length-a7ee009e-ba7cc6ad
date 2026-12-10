@@ -7,6 +7,19 @@
 Run-length encodes lines of capital letters: each maximal run becomes
 `<count><letter>`, e.g. `AAABBC` → `3A2B1C`, `K` → `1K`.
 
+## Examples
+
+From the public sample (`T = 3`):
+
+```text
+AAABBC   → 3A2B1C
+ZZZZZ    → 5Z
+ABBBAA   → 1A3B2A
+```
+
+A run never crosses a line break: `AABAA` → `2A1B2A`, and a run of
+10,000 `Z`s encodes as the single pair `10000Z`.
+
 ## Run
 
 Run with Node.js 22 (standard library only, no network):
@@ -24,6 +37,13 @@ each of the next T lines is 1..10,000 capital letters A–Z.
 One regex pass over the text after the first line: each run `(.)\1*` is
 replaced by its length and letter. Runs never cross a line break, and the
 count is always written in full. O(N) time, O(N) memory, deterministic.
+
+The first line (`T`) is stripped before the pass, so the count itself is
+never encoded. Because `.` does not match `\n`, a run ending at a line
+break is closed there even when the next line starts with the same letter.
+Counts use the full decimal length with no leading zero and are never split
+into shorter runs, so a single letter encodes as `1K` and a 10,000-run as
+`10000Z`. Output keeps the input order, one line per test case.
 
 ## Test locally
 
